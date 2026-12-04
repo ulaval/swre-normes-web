@@ -3,16 +3,7 @@
  */
 
 // Import all abstracts
-@use "../abstracts/_abstracts.scss";
-@use "../abstracts/settings";
-@use "../abstracts/variables_colors";
-
-@forward "../abstracts/settings";
-@forward "../abstracts/tools_functions";
-@forward "../abstracts/tools_mixins";
-@forward "../abstracts/variables_breakpoints";
-@forward "../abstracts/variables_colors";
-@forward "../abstracts/variables_container";
+@use "../abstracts" as *;
 
 // Styles
 html {
@@ -22,7 +13,7 @@ html {
 }
 
 body {
-  color: variables_colors.$color-black;
+  color: $color-black;
   font-family: "Source Sans 3", "Source Sans Pro", SourceSansPro, -apple-system,
     Roboto, Segoe UI, "Helvetica Neue", Arial, sans-serif;
   font-size: 1em;
@@ -30,17 +21,17 @@ body {
 }
 
 a {
-  color: variables_colors.$color-links-default;
+  color: $color-links-default;
   text-decoration: underline;
 }
 
 a:hover {
-  color: variables_colors.$color-links-default-hover;
+  color: $color-links-default-hover;
   text-decoration: none;
 }
 
 a:visited {
-  color: variables_colors.$color-links-default-visited;
+  color: $color-links-default-visited;
 }
 
 address {
@@ -67,54 +58,54 @@ h2,
 h3,
 h4 {
   line-height: 1.2;
-  margin: 0 0 settings.fix-font-size-hack(0.5em) 0;
+  margin: 0 0 fix-font-size-hack(0.5em) 0;
 }
 
 h5,
 h6 {
   line-height: 1.5;
-  margin: 0 0 settings.fix-font-size-hack(0.5em) 0;
+  margin: 0 0 fix-font-size-hack(0.5em) 0;
 }
 
 h1, .h1 {
-  font-size: settings.fix-font-size-hack(3.125em);
+  font-size: fix-font-size-hack(3.125em);
 }
 
 h2, .h2 {
-  font-size: settings.fix-font-size-hack(2.5em);
+  font-size: fix-font-size-hack(2.5em);
 }
 
 h3, .h3 {
-  font-size: settings.fix-font-size-hack(2em);
+  font-size: fix-font-size-hack(2em);
 }
 
 h4, .h4 {
-  font-size: settings.fix-font-size-hack(1.5em);
+  font-size: fix-font-size-hack(1.5em);
 }
 
 h5, .h5 {
-  font-size: settings.fix-font-size-hack(1.25em);
+  font-size: fix-font-size-hack(1.25em);
 }
 
 h6, .h6 {
-  font-size: settings.fix-font-size-hack(1em);
+  font-size: fix-font-size-hack(1em);
 }
 
 p {
   font-weight: 400;
   line-height: 1.5;
-  margin: 0 0 settings.fix-font-size-hack(1.5em) 0;
+  margin: 0 0 fix-font-size-hack(1.5em) 0;
 }
 
 ul,
 ol {
-  margin: 0 0 settings.fix-font-size-hack(1.5em) 0;
-  padding: 0 0 0 settings.fix-font-size-hack(1.25em);
+  margin: 0 0 fix-font-size-hack(1.5em) 0;
+  padding: 0 0 0 fix-font-size-hack(1.25em);
 
   // Nested lists should have a space before
   ul,
   ol {
-    margin: settings.fix-font-size-hack(1em) 0 0 0;
+    margin: fix-font-size-hack(1em) 0 0 0;
   }
 }
 
@@ -126,7 +117,7 @@ ul {
 
 li {
   line-height: 1.5;
-  margin: 0 0 settings.fix-font-size-hack(1em) 0;
+  margin: 0 0 fix-font-size-hack(1em) 0;
 }
 
 button {

@@ -2,6 +2,8 @@
  * Define basic website container variables.
  */
 
+@use "settings" as *;
+
 // On mobile, the base padding on each side is 1em (16px).
 $website-container-base-padding: fix-font-size-hack(1em);
 

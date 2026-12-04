@@ -5,20 +5,7 @@
  */
 
 // Import abstracts
-@use "../abstracts/_abstracts.scss";
-@use "../abstracts/settings";
-@use "../abstracts/tools_functions";
-@use "../abstracts/tools_mixins";
-@use "../abstracts/variables_breakpoints";
-@use "../abstracts/variables_colors";
-@use "../abstracts/variables_container";
-
-@forward "../abstracts/settings";
-@forward "../abstracts/tools_functions";
-@forward "../abstracts/tools_mixins";
-@forward "../abstracts/variables_breakpoints";
-@forward "../abstracts/variables_colors";
-@forward "../abstracts/variables_container";
+@use "../abstracts" as *;
 
 // Local variables
 /**
@@ -30,7 +17,7 @@
 $debug: false;
 
 // Styles
-@if settings.$font-size-hack {
+@if $font-size-hack {
   html {
     font-size: 62.5%;
   }
@@ -42,141 +29,141 @@ body {
   min-height: 100vh;
 }
 
-.#{settings.$prefix}main {
-  @include tools_mixins.z-index("main");
+.#{$prefix}main {
+  @include z-index("main");
   flex-grow: 1;
   position: relative;
 }
 
-.#{settings.$prefix}container {
+.#{$prefix}container {
   margin-left: auto;
   margin-right: auto;
-  max-width: settings.$website-container-max-width;
-  padding-left: variables_container.$website-container-base-padding;
-  padding-right: variables_container.$website-container-base-padding;
+  max-width: $website-container-max-width;
+  padding-left: $website-container-base-padding;
+  padding-right: $website-container-base-padding;
 
-  @if settings.$website-container-type == "fixed" {
+  @if $website-container-type == "fixed" {
     transition: max-width 0.125s ease-out;
   }
 
-  @if settings.$website-container-type == "fluid" {
+  @if $website-container-type == "fluid" {
     transition: padding-left 0.125s ease-out, padding-right 0.125s ease-out;
   }
 }
 
-.#{settings.$prefix}container-fullwidth {
+.#{$prefix}container-fullwidth {
   max-width: none;
 }
 
-@if settings.$website-container-max-width >= variables_breakpoints.$breakpoint-sm {
-  @media (min-width: variables_breakpoints.$breakpoint-sm) {
-    .#{settings.$prefix}container {
-      @if settings.$website-container-type == "fixed" {
-        max-width: variables_breakpoints.$breakpoint-sm - tools_functions.px(variables_container.$website-container-step-padding * 2 * 1);
+@if $website-container-max-width >= $breakpoint-sm {
+  @media (min-width: $breakpoint-sm) {
+    .#{$prefix}container {
+      @if $website-container-type == "fixed" {
+        max-width: $breakpoint-sm - px($website-container-step-padding * 2 * 1);
       }
 
-      @if settings.$website-container-type == "fluid" {
-        padding-left: variables_container.$website-container-base-padding +
-          variables_container.$website-container-step-padding *
+      @if $website-container-type == "fluid" {
+        padding-left: $website-container-base-padding +
+          $website-container-step-padding *
           1;
-        padding-right: variables_container.$website-container-base-padding +
-          variables_container.$website-container-step-padding *
+        padding-right: $website-container-base-padding +
+          $website-container-step-padding *
           1;
       }
     }
   }
 }
 
-@if settings.$website-container-max-width >= variables_breakpoints.$breakpoint-md {
-  @media (min-width: variables_breakpoints.$breakpoint-md) {
-    .#{settings.$prefix}container {
-      @if settings.$website-container-type == "fixed" {
-        max-width: variables_breakpoints.$breakpoint-md - tools_functions.px(variables_container.$website-container-step-padding * 2 * 2);
+@if $website-container-max-width >= $breakpoint-md {
+  @media (min-width: $breakpoint-md) {
+    .#{$prefix}container {
+      @if $website-container-type == "fixed" {
+        max-width: $breakpoint-md - px($website-container-step-padding * 2 * 2);
       }
 
-      @if settings.$website-container-type == "fluid" {
-        padding-left: variables_container.$website-container-base-padding +
-          variables_container.$website-container-step-padding *
+      @if $website-container-type == "fluid" {
+        padding-left: $website-container-base-padding +
+          $website-container-step-padding *
           2;
-        padding-right: variables_container.$website-container-base-padding +
-          variables_container.$website-container-step-padding *
+        padding-right: $website-container-base-padding +
+          $website-container-step-padding *
           2;
       }
     }
   }
 }
 
-@if settings.$website-container-max-width >= variables_breakpoints.$breakpoint-lg {
-  @media (min-width: variables_breakpoints.$breakpoint-lg) {
-    .#{settings.$prefix}container {
-      @if settings.$website-container-type == "fixed" {
-        max-width: variables_breakpoints.$breakpoint-lg - tools_functions.px(variables_container.$website-container-step-padding * 2 * 3);
+@if $website-container-max-width >= $breakpoint-lg {
+  @media (min-width: $breakpoint-lg) {
+    .#{$prefix}container {
+      @if $website-container-type == "fixed" {
+        max-width: $breakpoint-lg - px($website-container-step-padding * 2 * 3);
       }
 
-      @if settings.$website-container-type == "fluid" {
-        padding-left: variables_container.$website-container-base-padding +
-          variables_container.$website-container-step-padding *
+      @if $website-container-type == "fluid" {
+        padding-left: $website-container-base-padding +
+          $website-container-step-padding *
           3;
-        padding-right: variables_container.$website-container-base-padding +
-          variables_container.$website-container-step-padding *
+        padding-right: $website-container-base-padding +
+          $website-container-step-padding *
           3;
       }
     }
   }
 }
 
-@if settings.$website-container-max-width >= variables_breakpoints.$breakpoint-xl {
-  @media (min-width: variables_breakpoints.$breakpoint-xl) {
-    .#{settings.$prefix}container {
-      @if settings.$website-container-type == "fixed" {
-        max-width: variables_breakpoints.$breakpoint-xl - tools_functions.px(variables_container.$website-container-step-padding * 2 * 4);
+@if $website-container-max-width >= $breakpoint-xl {
+  @media (min-width: $breakpoint-xl) {
+    .#{$prefix}container {
+      @if $website-container-type == "fixed" {
+        max-width: $breakpoint-xl - px($website-container-step-padding * 2 * 4);
       }
 
-      @if settings.$website-container-type == "fluid" {
-        padding-left: variables_container.$website-container-base-padding +
-          variables_container.$website-container-step-padding *
+      @if $website-container-type == "fluid" {
+        padding-left: $website-container-base-padding +
+          $website-container-step-padding *
           4;
-        padding-right: variables_container.$website-container-base-padding +
-          variables_container.$website-container-step-padding *
+        padding-right: $website-container-base-padding +
+          $website-container-step-padding *
           4;
       }
     }
   }
 }
 
-@if settings.$website-container-max-width >= variables_breakpoints.$breakpoint-xxl {
-  @media (min-width: variables_breakpoints.$breakpoint-xxl) {
-    .#{settings.$prefix}container {
-      @if settings.$website-container-type == "fixed" {
-        max-width: variables_breakpoints.$breakpoint-xxl -
-          tools_functions.px(variables_container.$website-container-step-padding * 2 * 5);
+@if $website-container-max-width >= $breakpoint-xxl {
+  @media (min-width: $breakpoint-xxl) {
+    .#{$prefix}container {
+      @if $website-container-type == "fixed" {
+        max-width: $breakpoint-xxl -
+          px($website-container-step-padding * 2 * 5);
       }
 
-      @if settings.$website-container-type == "fluid" {
-        padding-left: variables_container.$website-container-base-padding +
-          variables_container.$website-container-step-padding *
+      @if $website-container-type == "fluid" {
+        padding-left: $website-container-base-padding +
+          $website-container-step-padding *
           5;
-        padding-right: variables_container.$website-container-base-padding +
-          variables_container.$website-container-step-padding *
+        padding-right: $website-container-base-padding +
+          $website-container-step-padding *
           5;
       }
     }
   }
 }
 
-@if settings.$website-container-max-width >= variables_breakpoints.$breakpoint-sl {
-  @media (min-width: variables_breakpoints.$breakpoint-sl) {
-    .#{settings.$prefix}container {
-      @if settings.$website-container-type == "fixed" {
-        max-width: variables_breakpoints.$breakpoint-sl - tools_functions.px(variables_container.$website-container-step-padding * 2 * 6);
+@if $website-container-max-width >= $breakpoint-sl {
+  @media (min-width: $breakpoint-sl) {
+    .#{$prefix}container {
+      @if $website-container-type == "fixed" {
+        max-width: $breakpoint-sl - px($website-container-step-padding * 2 * 6);
       }
 
-      @if settings.$website-container-type == "fluid" {
-        padding-left: variables_container.$website-container-base-padding +
-          variables_container.$website-container-step-padding *
+      @if $website-container-type == "fluid" {
+        padding-left: $website-container-base-padding +
+          $website-container-step-padding *
           6;
-        padding-right: variables_container.$website-container-base-padding +
-          variables_container.$website-container-step-padding *
+        padding-right: $website-container-base-padding +
+          $website-container-step-padding *
           6;
       }
     }
@@ -185,7 +172,7 @@ body {
 
 @if $debug {
   body {
-    @if settings.$font-size-hack {
+    @if $font-size-hack {
       background: red;
     } @else {
       background: green;
@@ -193,11 +180,11 @@ body {
 
     .header-container,
     .footer-main {
-      @if settings.$website-container-type == "fixed" {
-        background: variables_colors.$color-ul-yellow;
+      @if $website-container-type == "fixed" {
+        background: $color-ul-yellow;
       }
 
-      @if settings.$website-container-type == "fluid" {
+      @if $website-container-type == "fluid" {
         background: $color-ul-blue;
       }
     }

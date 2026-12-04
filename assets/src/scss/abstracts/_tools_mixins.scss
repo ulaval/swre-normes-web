@@ -1,7 +1,6 @@
 @use "sass:map";
 @use "sass:string";
-@use "_tools_functions.scss";
-@forward "_tools_functions.scss";
+@use "tools_functions" as *;
 
 /**
  * Define basic mixins that can be used by any website.
@@ -38,9 +37,9 @@
 ) {
   // Define complex calculation to have a fluid value changing between to breakpoints
   $base-value: $value-start;
-  $values-difference: tools_functions.strip-unit($value-end) - tools_functions.strip-unit($value-start);
-  $breakpoints-difference: tools_functions.strip-unit($breakpoint-end) -
-    tools_functions.strip-unit($breakpoint-start);
+  $values-difference: strip-unit($value-end) - strip-unit($value-start);
+  $breakpoints-difference: strip-unit($breakpoint-end) -
+    strip-unit($breakpoint-start);
   $viewport-difference: calc(100vw - $breakpoint-start);
   $scaling-value: calc(
     $values-difference * ($viewport-difference / $breakpoints-difference)

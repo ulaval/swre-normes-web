@@ -3,21 +3,8 @@
  */
 
 // Import abstracts
-@use "../abstracts/_abstracts.scss";
-@forward "_header-with-submenu.scss";
-@use "_header-with-submenu.scss";
-@use "../abstracts/settings";
-@use "../abstracts/tools_mixins";
-@use "../abstracts/variables_breakpoints";
-@use "../abstracts/variables_colors";
-@use "../abstracts/variables_container";
-
-@forward "../abstracts/settings";
-@forward "../abstracts/tools_functions";
-@forward "../abstracts/tools_mixins";
-@forward "../abstracts/variables_breakpoints";
-@forward "../abstracts/variables_colors";
-@forward "../abstracts/variables_container";
+@use "../abstracts" as *;
+@use "header-with-submenu" as *;
 
 .mobile-menu-open.university {
   padding-top: 5.625em;
@@ -35,14 +22,14 @@
   overflow: hidden;
   padding-right: 1em;
 
-  .#{settings.$prefix}header {
-    background-color: variables_colors.$color-black;
+  .#{$prefix}header {
+    background-color: $color-black;
     height: calc(var(--vh, 1vh) * 100);
     left: 0;
     overflow-y: scroll;
     position: fixed;
     top: 0;
-    @include tools_mixins.z-index("absolute-top");
+    @include z-index("absolute-top");
 
     // Extremely important animation fix when mobile menu overflows
     transition-delay: 0.4s;
@@ -55,40 +42,40 @@
     a.header-title,
     a.header-university-link,
     a.header-unit-link {
-      color: variables_colors.$color-white;
+      color: $color-white;
 
       &:focus {
-        outline-color: variables_colors.$color-white;
+        outline-color: $color-white;
       }
     }
 
     a.header-university-anniversary-link {
-      color: variables_colors.$color-white;
+      color: $color-white;
 
       &:focus {
-        outline-color: variables_colors.$color-white;
+        outline-color: $color-white;
       }
     }
 
     .university-logo-fill {
-      fill: variables_colors.$color-white;
+      fill: $color-white;
     }
   }
 
   .header-main-utilities-action {
     svg {
-      fill: variables_colors.$color-white;
+      fill: $color-white;
     }
     &:hover,
     &:active,
     &:focus {
-      background-color: variables_colors.$color-white;
+      background-color: $color-white;
       svg {
-        fill: variables_colors.$color-black;
+        fill: $color-black;
       }
     }
     &:focus {
-      outline-color: variables_colors.$color-black;
+      outline-color: $color-black;
     }
   }
 
@@ -100,17 +87,17 @@
     background-color: initial;
   }
 
-  .header-top-brand .#{settings.$prefix}divider {
-    border-left: 1px solid variables_colors.$color-white;
+  .header-top-brand .#{$prefix}divider {
+    border-left: 1px solid $color-white;
   }
 }
 
 // Header should always have a total height of 8.75em (without submenu)
-.#{settings.$prefix}header {
+.#{$prefix}header {
   box-shadow: 0 1px 7px 0 rgba(0, 0, 0, 0.15);
   position: relative;
   width: 100%;
-  @include tools_mixins.z-index("header");
+  @include z-index("header");
 
   &:before,
   &:after {
@@ -121,21 +108,21 @@
   &:before {
     background-image: linear-gradient(
       90deg,
-      variables_colors.$color-ul-red,
-      variables_colors.$color-ul-red 80%,
-      variables_colors.$color-ul-yellow 80%,
-      variables_colors.$color-ul-yellow
+      $color-ul-red,
+      $color-ul-red 80%,
+      $color-ul-yellow 80%,
+      $color-ul-yellow
     );
-    background-color: variables_colors.$color-white;
+    background-color: $color-white;
     background-repeat: no-repeat;
     background-size: 100% 8px;
     height: 8px;
     position: relative;
-    @include tools_mixins.z-index("header", 40);
+    @include z-index("header", 40);
   }
 
   &:after {
-    background-color: variables_colors.$color-black;
+    background-color: $color-black;
     height: calc(var(--vh, 1vh) * 100);
     position: absolute;
     top: 0;
@@ -158,7 +145,7 @@
     transition: color 0.5s ease;
 
     &:focus {
-      outline-color: variables_colors.$color-black;
+      outline-color: $color-black;
       outline-offset: 2px;
       outline-style: solid;
       outline-width: 1px;
@@ -166,7 +153,7 @@
   }
 
   .header-university-anniversary {
-    color: variables_colors.$color-ul-red;
+    color: $color-ul-red;
     display: flex;
     font-weight: 700;
 
@@ -177,7 +164,7 @@
   }
 
   a.header-university-anniversary-link {
-    color: variables_colors.$color-ul-red;
+    color: $color-ul-red;
     font-weight: 700;
     text-decoration: none;
 
@@ -188,8 +175,8 @@
   }
 
   a.header-title {
-    @include tools_mixins.property-with-fluid-value("font-size", 18px, 24px, 1280px, 1600px);
-    color: variables_colors.$color-black;
+    @include property-with-fluid-value("font-size", 18px, 24px, 1280px, 1600px);
+    color: $color-black;
     display: block;
     font-weight: 700;
     line-height: 1.1;
@@ -205,7 +192,7 @@
 
   a.header-university-link,
   a.header-unit-link {
-    color: variables_colors.$color-black;
+    color: $color-black;
     text-decoration: none;
 
     &:hover,
@@ -255,25 +242,25 @@
 }
 
 body.university {
-  .#{settings.$prefix}header {
+  .#{$prefix}header {
     box-shadow: none;
   }
 }
 
 .header-container {
-  background-color: variables_colors.$color-white;
+  background-color: $color-white;
   position: relative;
-  @include tools_mixins.z-index("header", 20);
+  @include z-index("header", 20);
 
-  & > .#{settings.$prefix}container {
-    @include tools_mixins.property-with-fluid-value(
+  & > .#{$prefix}container {
+    @include property-with-fluid-value(
       "padding-bottom",
       10px,
       16px,
       1280px,
       1600px
     );
-    @include tools_mixins.property-with-fluid-value(
+    @include property-with-fluid-value(
       "padding-top",
       12px,
       16px,
@@ -304,10 +291,10 @@ body.university {
   display: flex;
   height: 2em;
   position: relative;
-  @include tools_mixins.property-with-fluid-value("margin-left", 162px, 194px, 1280px, 1600px);
+  @include property-with-fluid-value("margin-left", 162px, 194px, 1280px, 1600px);
 
   a.header-university-anniversary-link {
-    color: variables_colors.$color-black;
+    color: $color-black;
     font-size: 0.75em;
   }
 }
@@ -327,7 +314,7 @@ body.university {
 // Set height to avoid any jump if either small logo or meta nav isn't present
 .header-top-brand,
 .header-top-meta {
-  @include tools_mixins.property-with-fluid-value(
+  @include property-with-fluid-value(
     "margin-bottom",
     8px,
     16px,
@@ -341,17 +328,17 @@ body.university {
   align-items: flex-start;
   display: flex;
 
-  @if settings.$font-size-hack {
-    font-size: settings.fix-font-size-hack(1em);
+  @if $font-size-hack {
+    font-size: fix-font-size-hack(1em);
   }
 
   &--with-unit {
     flex-direction: column;
   }
 
-  .#{settings.$prefix}divider {
+  .#{$prefix}divider {
     align-self: stretch;
-    border-left: 1px solid variables_colors.$color-black;
+    border-left: 1px solid $color-black;
     margin: 0 0.5em;
     position: relative;
     top: -1px;
@@ -368,8 +355,8 @@ body.university {
 }
 
 .header-main {
-  @include tools_mixins.property-with-fluid-value("column-gap", 32px, 64px, 1280px, 1600px);
-  min-height: settings.fix-font-size-hack(3.75em);
+  @include property-with-fluid-value("column-gap", 32px, 64px, 1280px, 1600px);
+  min-height: fix-font-size-hack(3.75em);
 }
 
 .header-main-utilities {
@@ -403,25 +390,25 @@ body.university {
   &:hover,
   &:active,
   &:focus {
-    background-color: variables_colors.$color-black;
+    background-color: $color-black;
     svg {
-      fill: variables_colors.$color-white;
+      fill: $color-white;
     }
   }
   &:focus {
-    outline-color: variables_colors.$color-white;
+    outline-color: $color-white;
     outline-offset: -4px;
     outline-style: solid;
     outline-width: 2px;
   }
 
   &[aria-expanded="true"] {
-    background-color: variables_colors.$color-black;
+    background-color: $color-black;
     .switch-toggle {
       top: 0;
     }
     svg {
-      fill: variables_colors.$color-white;
+      fill: $color-white;
     }
     svg.chevron-right-angle-down {
       transform: rotate(180deg);
@@ -472,13 +459,13 @@ body.university {
 
 .header-search {
   animation: slide-out-top 0.25s ease;
-  background: variables_colors.$color-black;
+  background: $color-black;
   display: none;
   left: 0;
   position: absolute;
   right: 0;
   transform: translateY(-100%);
-  @include tools_mixins.z-index("header", 10);
+  @include z-index("header", 10);
 
   &.open {
     animation: slide-in-top 0.25s ease;
@@ -507,7 +494,7 @@ body.university {
 }
 
 .header-search-form {
-  color: variables_colors.$color-white;
+  color: $color-white;
   display: flex;
   flex-direction: column;
 }
@@ -519,34 +506,34 @@ body.university {
   padding: 0;
 
   label {
-    border: 1px solid variables_colors.$color-white;
+    border: 1px solid $color-white;
     cursor: pointer;
     font-size: 0.875em;
     margin-right: 0.75em;
     padding: 0.25em 1em;
 
     &:hover {
-      background-color: variables_colors.$color-white;
-      color: variables_colors.$color-black;
+      background-color: $color-white;
+      color: $color-black;
     }
   }
 
   label:focus,
   input:focus + label {
-    outline-color: variables_colors.$color-white;
+    outline-color: $color-white;
     outline-offset: -3px;
     outline-style: solid;
     outline-width: 3px;
   }
 
   input:checked + label {
-    background-color: variables_colors.$color-white;
-    color: variables_colors.$color-black;
+    background-color: $color-white;
+    color: $color-black;
   }
 
   input:checked + label:focus,
   input:checked:focus + label {
-    outline-color: variables_colors.$color-black;
+    outline-color: $color-black;
     outline-offset: -4px;
     outline-style: solid;
     outline-width: 2px;
@@ -569,22 +556,22 @@ body.university {
 }
 
 .header-search-input {
-  background-color: variables_colors.$color-white;
+  background-color: $color-white;
 
   flex: 1;
-  font-size: settings.fix-font-size-hack(1em);
+  font-size: fix-font-size-hack(1em);
   margin-right: -2px;
   padding: 0.75em 1em;
 
   &:hover {
-    outline-color: variables_colors.$color-gray-medium;
+    outline-color: $color-gray-medium;
     outline-offset: -4px;
     outline-style: solid;
     outline-width: 2px;
   }
 
   &:focus {
-    outline-color: variables_colors.$color-black;
+    outline-color: $color-black;
     outline-offset: -4px;
     outline-style: solid;
     outline-width: 2px;
@@ -596,19 +583,19 @@ body.university {
 }
 
 .header-search-button {
-  background-color: variables_colors.$color-white;
+  background-color: $color-white;
   padding: 1.125em;
 
   &:hover,
   &:focus {
-    background-color: variables_colors.$color-black;
+    background-color: $color-black;
 
-    outline-color: variables_colors.$color-white;
+    outline-color: $color-white;
     outline-offset: -2px;
     outline-style: solid;
     outline-width: 2px;
     svg {
-      fill: variables_colors.$color-white;
+      fill: $color-white;
     }
   }
 
@@ -629,12 +616,12 @@ body.university {
 
   .menu {
     display: flex;
-    font-size: settings.fix-font-size-hack(1.25em);
-    gap: settings.fix-font-size-hack(1.2em);
+    font-size: fix-font-size-hack(1.25em);
+    gap: fix-font-size-hack(1.2em);
   }
 
   a.menu-link {
-    color: variables_colors.$color-white;
+    color: $color-white;
     text-decoration: none;
 
     &:hover {
@@ -642,12 +629,12 @@ body.university {
     }
 
     &:focus {
-      outline: 1px solid variables_colors.$color-white;
+      outline: 1px solid $color-white;
     }
   }
 
   .current-language {
-    color: variables_colors.$color-white;
+    color: $color-white;
     font-weight: 700;
     text-decoration: underline;
   }
@@ -657,22 +644,22 @@ body.university {
   background: none;
   border: 0;
   box-sizing: border-box;
-  color: variables_colors.$color-black;
+  color: $color-black;
   cursor: pointer;
   font-weight: 600;
   height: 100%;
-  line-height: settings.fix-font-size-hack(1em);
+  line-height: fix-font-size-hack(1em);
   text-transform: uppercase;
 
   span {
-    font-size: settings.fix-font-size-hack(0.875em);
+    font-size: fix-font-size-hack(0.875em);
   }
 
   &:hover,
   &:active,
   &:focus,
   &[aria-expanded="true"] {
-    color: variables_colors.$color-white;
+    color: $color-white;
   }
 
   // @TODO: Validate if necessary
@@ -688,8 +675,8 @@ body.university {
 
 .header-secure-area-list,
 .header-language-switcher-list {
-  background-color: variables_colors.$color-black;
-  color: variables_colors.$color-white;
+  background-color: $color-black;
+  color: $color-white;
   position: absolute;
   right: 0;
   top: 100%;
@@ -711,27 +698,27 @@ body.university {
 .header-language-switcher-list-item {
   a {
     align-items: center;
-    color: variables_colors.$color-white;
+    color: $color-white;
     display: flex;
     padding: 0.438em 0.5em;
     text-decoration: none;
 
     span {
-      font-size: settings.fix-font-size-hack(0.875em);
+      font-size: fix-font-size-hack(0.875em);
     }
 
     &:hover,
     &:active,
     &:focus {
-      background-color: variables_colors.$color-white;
-      color: variables_colors.$color-black;
+      background-color: $color-white;
+      color: $color-black;
     }
   }
 }
 
 .header-secure-area-list-item + .header-secure-area-list-item,
 .header-language-switcher-list-item {
-  border-top: 1px solid variables_colors.$color-white;
+  border-top: 1px solid $color-white;
 }
 
 .header-menu-trigger {
@@ -762,20 +749,20 @@ body.university {
 
   &:hover,
   &:focus {
-    background-color: variables_colors.$color-black;
+    background-color: $color-black;
     svg.nav-mobile-icon {
-      fill: variables_colors.$color-white;
+      fill: $color-white;
     }
   }
 }
 
 .header-mobile-menu {
   animation: slide-out-left 0.5s ease;
-  background-color: variables_colors.$color-black;
+  background-color: $color-black;
   display: none;
   position: relative;
   transform: translateX(-100vw);
-  @include tools_mixins.z-index("header", 30);
+  @include z-index("header", 30);
 
   &.open {
     animation: slide-in-left 0.5s ease;
@@ -798,15 +785,15 @@ body.university {
   .menu-item {
     align-items: center;
     display: flex;
-    padding-top: settings.fix-font-size-hack(0.375em);
+    padding-top: fix-font-size-hack(0.375em);
   }
 
   a.menu-link {
-    background-image: linear-gradient(90deg, variables_colors.$color-ul-red, variables_colors.$color-ul-red);
+    background-image: linear-gradient(90deg, $color-ul-red, $color-ul-red);
     background-position: left bottom;
     background-repeat: no-repeat;
     background-size: 0 4px;
-    padding-bottom: settings.fix-font-size-hack(0.417em);
+    padding-bottom: fix-font-size-hack(0.417em);
     text-decoration: none;
     transition: background-size 0.25s ease;
 
@@ -817,7 +804,7 @@ body.university {
     }
 
     &:focus {
-      outline-color: variables_colors.$color-white;
+      outline-color: $color-white;
       outline-offset: 3px;
       outline-style: solid;
       outline-width: 1px;
@@ -832,21 +819,21 @@ body.university {
 
   // Main nav - Mobile specific layout and color
   &--mobile {
-    margin-top: settings.fix-font-size-hack(2.375em);
-    margin-bottom: settings.fix-font-size-hack(3em);
+    margin-top: fix-font-size-hack(2.375em);
+    margin-bottom: fix-font-size-hack(3em);
 
     .menu {
       flex-direction: column;
-      gap: settings.fix-font-size-hack(1em);
+      gap: fix-font-size-hack(1em);
     }
 
     a.menu-link {
-      color: variables_colors.$color-white;
-      font-size: settings.fix-font-size-hack(1.5em);
+      color: $color-white;
+      font-size: fix-font-size-hack(1.5em);
       line-height: 1.2;
 
       &.is-active {
-        background-image: linear-gradient(90deg, variables_colors.$color-white, variables_colors.$color-white);
+        background-image: linear-gradient(90deg, $color-white, $color-white);
       }
     }
   }
@@ -854,7 +841,7 @@ body.university {
   // Main nav - Desktop specific layout and color
   &--desktop {
     .menu {
-      @include tools_mixins.property-with-fluid-value(
+      @include property-with-fluid-value(
         "column-gap",
         24px,
         32px,
@@ -864,20 +851,20 @@ body.university {
     }
 
     a.menu-link {
-      color: variables_colors.$color-black;
-      font-size: settings.fix-font-size-hack(1em);
+      color: $color-black;
+      font-size: fix-font-size-hack(1em);
       font-weight: 700;
       line-height: 1.25;
 
       &.is-active {
-        background-image: linear-gradient(90deg, variables_colors.$color-black, variables_colors.$color-black);
+        background-image: linear-gradient(90deg, $color-black, $color-black);
 
         &:hover,
         &:focus {
           background-image: linear-gradient(
             90deg,
-            variables_colors.$color-ul-red,
-            variables_colors.$color-ul-red
+            $color-ul-red,
+            $color-ul-red
           );
         }
       }
@@ -907,19 +894,19 @@ body.university {
 
   // Secondary nav - Mobile specific layout and color
   &--mobile {
-    margin-bottom: settings.fix-font-size-hack(2.375em);
+    margin-bottom: fix-font-size-hack(2.375em);
 
     .menu {
       flex-direction: column;
-      gap: settings.fix-font-size-hack(1em);
+      gap: fix-font-size-hack(1em);
     }
 
     a.menu-link {
-      color: variables_colors.$color-white;
-      font-size: settings.fix-font-size-hack(1.25em);
+      color: $color-white;
+      font-size: fix-font-size-hack(1.25em);
 
       &:focus {
-        outline-color: variables_colors.$color-white;
+        outline-color: $color-white;
       }
     }
   }
@@ -927,7 +914,7 @@ body.university {
   // Secondary nav - Desktop specific layout and color
   &--desktop {
     .menu {
-      @include tools_mixins.property-with-fluid-value(
+      @include property-with-fluid-value(
         "column-gap",
         16px,
         24px,
@@ -938,22 +925,22 @@ body.university {
     }
 
     a.menu-link {
-      color: variables_colors.$color-black;
-      font-size: settings.fix-font-size-hack(0.875em);
+      color: $color-black;
+      font-size: fix-font-size-hack(0.875em);
       line-height: 1.2;
 
       &:focus {
-        outline-color: variables_colors.$color-black;
+        outline-color: $color-black;
       }
     }
   }
 }
 
-.header-top-brand .#{settings.$prefix}divider {
+.header-top-brand .#{$prefix}divider {
   transition: border-left 0.5s ease;
 }
 
-@if settings.$always-force-mobile-menu {
+@if $always-force-mobile-menu {
   // Never compile styles to reset menu to desktop mode
 } @else {
   // Compile styles to reset menu to desktop mode when body does not have "always-force-mobile-menu" class
@@ -969,8 +956,8 @@ body.university {
         padding-right: 0;
       }
 
-      .#{settings.$prefix}header {
-        background-color: variables_colors.$color-white;
+      .#{$prefix}header {
+        background-color: $color-white;
         height: initial;
         left: initial;
         overflow-y: initial;
@@ -983,7 +970,7 @@ body.university {
         }
 
         .university-logo-fill {
-          fill: variables_colors.$color-black;
+          fill: $color-black;
           transition: none;
         }
 
@@ -993,30 +980,30 @@ body.university {
           color: unset;
 
           &:focus {
-            outline-color: variables_colors.$color-black;
+            outline-color: $color-black;
           }
         }
       }
 
       .header-main-utilities-action {
         svg {
-          fill: variables_colors.$color-black;
+          fill: $color-black;
         }
         &:hover,
         &:active,
         &:focus {
-          background-color: variables_colors.$color-black;
+          background-color: $color-black;
           svg {
-            fill: variables_colors.$color-white;
+            fill: $color-white;
           }
         }
         &:focus {
-          outline-color: variables_colors.$color-white;
+          outline-color: $color-white;
         }
       }
 
-      .header-top-brand .#{settings.$prefix}divider {
-        border-left: 1px solid variables_colors.$color-black;
+      .header-top-brand .#{$prefix}divider {
+        border-left: 1px solid $color-black;
       }
     }
 
@@ -1054,7 +1041,7 @@ body.university {
       .header-main-nav {
         a.menu-link {
           &:focus {
-            outline-color: variables_colors.$color-black;
+            outline-color: $color-black;
             outline-offset: 3px;
             outline-style: solid;
             outline-width: 1px;
@@ -1065,45 +1052,45 @@ body.university {
   }
 }
 
-@if settings.$header-container-type == "stretched" {
+@if $header-container-type == "stretched" {
   @media (min-width: 1280px) {
     .header-container {
-      & > .#{settings.$prefix}container {
+      & > .#{$prefix}container {
         max-width: none;
       }
     }
   }
 
-  @if settings.$website-container-type == "fixed" {
-    @media (min-width: variables_breakpoints.$breakpoint-xl) {
+  @if $website-container-type == "fixed" {
+    @media (min-width: $breakpoint-xl) {
       .header-container {
-        & > .#{settings.$prefix}container {
-          padding-left: variables_container.$website-container-base-padding +
-            variables_container.$website-container-step-padding * 4;
-          padding-right: variables_container.$website-container-base-padding +
-            variables_container.$website-container-step-padding * 4;
+        & > .#{$prefix}container {
+          padding-left: $website-container-base-padding +
+            $website-container-step-padding * 4;
+          padding-right: $website-container-base-padding +
+            $website-container-step-padding * 4;
         }
       }
     }
 
-    @media (min-width: variables_breakpoints.$breakpoint-xxl) {
+    @media (min-width: $breakpoint-xxl) {
       .header-container {
-        & > .#{settings.$prefix}container {
-          padding-left: variables_container.$website-container-base-padding +
-            variables_container.$website-container-step-padding * 5;
-          padding-right: variables_container.$website-container-base-padding +
-            variables_container.$website-container-step-padding * 5;
+        & > .#{$prefix}container {
+          padding-left: $website-container-base-padding +
+            $website-container-step-padding * 5;
+          padding-right: $website-container-base-padding +
+            $website-container-step-padding * 5;
         }
       }
     }
 
-    @media (min-width: variables_breakpoints.$breakpoint-sl) {
+    @media (min-width: $breakpoint-sl) {
       .header-container {
-        & > .#{settings.$prefix}container {
-          padding-left: variables_container.$website-container-base-padding +
-            variables_container.$website-container-step-padding * 6;
-          padding-right: variables_container.$website-container-base-padding +
-            variables_container.$website-container-step-padding * 6;
+        & > .#{$prefix}container {
+          padding-left: $website-container-base-padding +
+            $website-container-step-padding * 6;
+          padding-right: $website-container-base-padding +
+            $website-container-step-padding * 6;
         }
       }
     }
@@ -1113,7 +1100,7 @@ body.university {
 // Animations and transition mediaqueries
 // Override motion sickness-inducing animations
 @media (prefers-reduced-motion: reduce) {
-  .#{settings.$prefix}header {
+  .#{$prefix}header {
     &:after {
       transition: none;
     }
@@ -1163,6 +1150,6 @@ body.university {
   }
 }
 
-@if settings.$header-with-submenu {
-  @include header-with-submenu.header-with-submenu();
+@if $header-with-submenu {
+  @include header-with-submenu();
 }

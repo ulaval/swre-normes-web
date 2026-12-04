@@ -1,10 +1,5 @@
 /**
- * Import settings, functions, mixins, variables.
+ * Conservé pour compatibilité : utiliser plutôt `@use "../abstracts" as *;`.
  */
 
-@forward "_settings.scss";
-@forward "_tools_functions.scss";
-@forward "_tools_mixins.scss";
-@forward "_variables_breakpoints.scss";
-@forward "_variables_colors.scss";
-@forward "_variables_container.scss";
+@forward "index";

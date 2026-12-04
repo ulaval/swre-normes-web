@@ -3,16 +3,7 @@
  */
 
 // Import abstracts
-@use "../abstracts/_abstracts.scss";
-@use "../abstracts/variables_breakpoints";
-@use "../abstracts/variables_colors";
-
-@forward "../abstracts/settings";
-@forward "../abstracts/tools_functions";
-@forward "../abstracts/tools_mixins";
-@forward "../abstracts/variables_breakpoints";
-@forward "../abstracts/variables_colors";
-@forward "../abstracts/variables_container";
+@use "../abstracts" as *;
 
 // Styles
 .skip-to-content {

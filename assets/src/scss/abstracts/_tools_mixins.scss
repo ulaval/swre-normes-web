@@ -1,4 +1,7 @@
-@import "./_tools_functions.scss";
+@use "sass:map";
+@use "sass:string";
+@use "_tools_functions.scss";
+@forward "_tools_functions.scss";
 
 /**
  * Define basic mixins that can be used by any website.
@@ -35,9 +38,9 @@
 ) {
   // Define complex calculation to have a fluid value changing between to breakpoints
   $base-value: $value-start;
-  $values-difference: strip-unit($value-end) - strip-unit($value-start);
-  $breakpoints-difference: strip-unit($breakpoint-end) -
-    strip-unit($breakpoint-start);
+  $values-difference: tools_functions.strip-unit($value-end) - tools_functions.strip-unit($value-start);
+  $breakpoints-difference: tools_functions.strip-unit($breakpoint-end) -
+    tools_functions.strip-unit($breakpoint-start);
   $viewport-difference: calc(100vw - $breakpoint-start);
   $scaling-value: calc(
     $values-difference * ($viewport-difference / $breakpoints-difference)
@@ -89,7 +92,7 @@
     "absolute-bottom": 100,
   );
 
-  $base-value: map-get($z-index-map, $layer);
+  $base-value: map.get($z-index-map, $layer);
 
   z-index: $base-value + $added-value;
 }
@@ -119,7 +122,7 @@ $bullet-base-width: 1.25em;
     position: relative;
 
     &::before {
-      content: unquote($content) ". ";
+      content: string.unquote($content) ". ";
       left: 0;
       position: absolute;
       text-align: left;

@@ -3,10 +3,21 @@
  */
 
 // Import abstracts
-@import "../abstracts/_abstracts.scss";
+@use "../abstracts/_abstracts.scss";
+@use "../abstracts/settings";
+@use "../abstracts/tools_mixins";
+@use "../abstracts/variables_breakpoints";
+@use "../abstracts/variables_colors";
 
-.#{$prefix}footer {
-  @include z-index("footer");
+@forward "../abstracts/settings";
+@forward "../abstracts/tools_functions";
+@forward "../abstracts/tools_mixins";
+@forward "../abstracts/variables_breakpoints";
+@forward "../abstracts/variables_colors";
+@forward "../abstracts/variables_container";
+
+.#{settings.$prefix}footer {
+  @include tools_mixins.z-index("footer");
   box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.15);
   position: relative;
 
@@ -19,17 +30,17 @@
   }
 
   a.footer-button--light {
-    background-color: $color-white;
-    color: $color-black;
+    background-color: variables_colors.$color-white;
+    color: variables_colors.$color-black;
 
     &:hover,
     &:focus {
-      background-color: $color-black;
-      color: $color-white;
+      background-color: variables_colors.$color-black;
+      color: variables_colors.$color-white;
     }
 
     &:focus {
-      outline-color: $color-white;
+      outline-color: variables_colors.$color-white;
       outline-offset: -4px;
       outline-style: solid;
       outline-width: 2px;
@@ -37,18 +48,18 @@
   }
 
   a.footer-button--dark {
-    background-color: $color-black;
-    color: $color-white;
+    background-color: variables_colors.$color-black;
+    color: variables_colors.$color-white;
 
     &:hover,
     &:focus {
-      background-color: $color-white;
-      color: $color-black;
+      background-color: variables_colors.$color-white;
+      color: variables_colors.$color-black;
     }
 
     &:focus {
-      box-shadow: 0px 0px 0px 1px $color-black inset;
-      outline-color: $color-black;
+      box-shadow: 0px 0px 0px 1px variables_colors.$color-black inset;
+      outline-color: variables_colors.$color-black;
       outline-offset: -6px;
       outline-style: solid;
       outline-width: 2px;
@@ -57,8 +68,8 @@
 }
 
 .footer-main {
-  background-color: $color-white;
-  padding: fix-font-size-hack(4em) 0;
+  background-color: variables_colors.$color-white;
+  padding: settings.fix-font-size-hack(4em) 0;
 
   .tel {
     margin: 0;
@@ -75,7 +86,7 @@
 }
 
 .footer-contact {
-  margin-bottom: fix-font-size-hack(3em);
+  margin-bottom: settings.fix-font-size-hack(3em);
   transition: margin-bottom 0.125s ease-out;
 }
 
@@ -98,12 +109,12 @@
   align-items: flex-start;
   display: flex;
   flex-direction: row;
-  font-size: fix-font-size-hack(1.25em);
-  line-height: fix-font-size-hack(1.5em);
+  font-size: settings.fix-font-size-hack(1.25em);
+  line-height: settings.fix-font-size-hack(1.5em);
   margin-bottom: 1rem;
 
   svg {
-    fill: $color-ul-red;
+    fill: variables_colors.$color-ul-red;
     flex-shrink: 0;
     height: 1.2em;
     margin-right: 0.5em;
@@ -128,13 +139,13 @@
 }
 
 .footer-address-name {
-  font-size: fix-font-size-hack(0.875em);
+  font-size: settings.fix-font-size-hack(0.875em);
   font-weight: 700;
   margin-bottom: 0.25em;
 }
 
 .footer-address-infos {
-  font-size: fix-font-size-hack(0.875em);
+  font-size: settings.fix-font-size-hack(0.875em);
   line-height: 1.75;
   margin-bottom: 1rem;
 
@@ -147,7 +158,7 @@
   }
 
   a {
-    color: $color-black;
+    color: variables_colors.$color-black;
     display: inline-block;
     text-decoration: none;
   }
@@ -157,9 +168,9 @@
   display: flex;
   flex-flow: wrap;
   font-size: 1em;
-  gap: fix-font-size-hack(0.75em);
+  gap: settings.fix-font-size-hack(0.75em);
   justify-content: flex-start;
-  margin: fix-font-size-hack(2em) 0;
+  margin: settings.fix-font-size-hack(2em) 0;
 
   li {
     display: flex;
@@ -167,36 +178,36 @@
   }
 
   a {
-    background-color: $color-white;
+    background-color: variables_colors.$color-white;
     border: 1px solid transparent;
     display: inline-block;
     transition: background-color 0.125s ease;
 
     &:hover,
     &:focus {
-      background-color: $color-black;
+      background-color: variables_colors.$color-black;
       outline: none;
 
       svg {
-        fill: $color-white;
+        fill: variables_colors.$color-white;
       }
     }
   }
 
   svg {
     display: block;
-    fill: $color-black;
-    height: fix-font-size-hack(2em);
-    padding: fix-font-size-hack(0.25em);
+    fill: variables_colors.$color-black;
+    height: settings.fix-font-size-hack(2em);
+    padding: settings.fix-font-size-hack(0.25em);
     transition: fill 0.125s ease;
-    width: fix-font-size-hack(2em);
+    width: settings.fix-font-size-hack(2em);
   }
 }
 
 .footer-button {
-  border: 1px solid $color-black;
+  border: 1px solid variables_colors.$color-black;
   display: block;
-  font-size: fix-font-size-hack(1em);
+  font-size: settings.fix-font-size-hack(1em);
   margin-left: auto;
   margin-right: auto;
   margin-top: 1em;
@@ -216,13 +227,13 @@
 
 .footer-navigation {
   li {
-    font-size: fix-font-size-hack(0.875em);
+    font-size: settings.fix-font-size-hack(0.875em);
     list-style-type: none;
     margin-top: 0.357em;
   }
 
   a {
-    color: $color-black;
+    color: variables_colors.$color-black;
     display: inline-block;
     text-decoration: none;
   }
@@ -230,48 +241,48 @@
 
 .footer-navigation-group {
   & + .footer-navigation-group {
-    margin-top: fix-font-size-hack(2em);
+    margin-top: settings.fix-font-size-hack(2em);
   }
 }
 
 .footer-navigation-title {
-  font-size: fix-font-size-hack(0.875em);
+  font-size: settings.fix-font-size-hack(0.875em);
   font-weight: 700;
-  line-height: fix-font-size-hack(1.5em);
-  margin-bottom: fix-font-size-hack(0.5rem);
+  line-height: settings.fix-font-size-hack(1.5em);
+  margin-bottom: settings.fix-font-size-hack(0.5rem);
 }
 
 .footer-emergency {
-  margin-top: fix-font-size-hack(2em);
+  margin-top: settings.fix-font-size-hack(2em);
 }
 
 .footer-emergency-title {
-  font-size: fix-font-size-hack(0.875em);
+  font-size: settings.fix-font-size-hack(0.875em);
   font-weight: 700;
   margin: 0;
-  margin-bottom: fix-font-size-hack(0.5rem);
+  margin-bottom: settings.fix-font-size-hack(0.5rem);
 }
 
-.#{$prefix}footer .footer-emergency-title a {
-  color: $color-ul-red;
+.#{settings.$prefix}footer .footer-emergency-title a {
+  color: variables_colors.$color-ul-red;
   text-decoration: none;
   text-transform: uppercase;
 }
 
 .footer-emergency-text {
-  font-size: fix-font-size-hack(0.875em);
+  font-size: settings.fix-font-size-hack(0.875em);
 
   a {
     margin: 0;
     padding: 0;
 
-    color: $color-black;
+    color: variables_colors.$color-black;
     text-decoration: none;
   }
 }
 
 .footer-logos {
-  margin-top: fix-font-size-hack(3em);
+  margin-top: settings.fix-font-size-hack(3em);
   text-align: center;
 }
 
@@ -287,10 +298,10 @@
   }
 
   &:focus {
-    outline-color: $color-black;
+    outline-color: variables_colors.$color-black;
     outline-style: solid;
     outline-width: 1px;
-    outline-offset: fix-font-size-hack(0.5em);
+    outline-offset: settings.fix-font-size-hack(0.5em);
   }
 
   img {
@@ -306,19 +317,19 @@
   .menu {
     display: flex;
     flex-wrap: wrap;
-    gap: fix-font-size-hack(1em) fix-font-size-hack(2em);
+    gap: settings.fix-font-size-hack(1em) settings.fix-font-size-hack(2em);
     justify-content: center;
-    margin-bottom: fix-font-size-hack(3em);
+    margin-bottom: settings.fix-font-size-hack(3em);
   }
 }
 
 .footer-accreditations-title {
-  font-size: fix-font-size-hack(0.875em);
+  font-size: settings.fix-font-size-hack(0.875em);
   font-weight: 700;
-  margin-bottom: fix-font-size-hack(1.5em);
+  margin-bottom: settings.fix-font-size-hack(1.5em);
 }
 
-.#{$prefix}footer {
+.#{settings.$prefix}footer {
   .logo-ul-city {
     display: block;
     width: 216px;
@@ -326,21 +337,21 @@
 }
 
 .footer-bottom {
-  background-color: $color-black;
-  color: $color-white;
-  padding-bottom: fix-font-size-hack(1em);
-  padding-top: fix-font-size-hack(1em);
+  background-color: variables_colors.$color-black;
+  color: variables_colors.$color-white;
+  padding-bottom: settings.fix-font-size-hack(1em);
+  padding-top: settings.fix-font-size-hack(1em);
   text-align: center;
 }
 
 .footer-copyright {
-  font-size: fix-font-size-hack(0.75em);
+  font-size: settings.fix-font-size-hack(0.75em);
   margin-bottom: 0;
 
   span + span {
     &:before {
       content: "|";
-      padding: 0 fix-font-size-hack(0.333em);
+      padding: 0 settings.fix-font-size-hack(0.333em);
       position: relative;
       top: -1px;
     }
@@ -348,23 +359,23 @@
 }
 
 .footer-legal {
-  font-size: fix-font-size-hack(0.75em);
+  font-size: settings.fix-font-size-hack(0.75em);
   margin-bottom: 0;
   margin-top: 0.5em;
 
   li {
     display: block;
-    margin-top: fix-font-size-hack(0.25em);
+    margin-top: settings.fix-font-size-hack(0.25em);
   }
 
   a {
-    color: $color-white;
+    color: variables_colors.$color-white;
     display: inline-block;
     padding: 0.25em;
     text-decoration: none;
 
     &:focus {
-      outline-color: $color-gray-light;
+      outline-color: variables_colors.$color-gray-light;
     }
   }
 }
@@ -384,7 +395,7 @@
     li + li {
       &:before {
         content: "|";
-        padding: 0 fix-font-size-hack(0.5em);
+        padding: 0 settings.fix-font-size-hack(0.5em);
         position: relative;
         top: -1px;
       }
@@ -392,11 +403,11 @@
   }
 }
 
-@media (min-width: $breakpoint-sm) {
+@media (min-width: variables_breakpoints.$breakpoint-sm) {
   .footer-navigation {
     align-items: flex-start;
     display: flex;
-    gap: fix-font-size-hack(2em);
+    gap: settings.fix-font-size-hack(2em);
     justify-content: space-between;
   }
 
@@ -413,13 +424,13 @@
   .footer-contact {
     display: flex;
     justify-content: space-between;
-    gap: fix-font-size-hack(2em);
+    gap: settings.fix-font-size-hack(2em);
   }
 
   .footer-social {
     justify-content: flex-end;
     margin-bottom: 0;
-    margin-top: fix-font-size-hack(-0.5em);
+    margin-top: settings.fix-font-size-hack(-0.5em);
   }
 
   .footer-button {
@@ -428,13 +439,13 @@
   }
 
   .footer-utils {
-    gap: fix-font-size-hack(2em);
+    gap: settings.fix-font-size-hack(2em);
   }
 
   .footer-logos {
     display: flex;
     justify-content: flex-end;
-    gap: fix-font-size-hack(2em);
+    gap: settings.fix-font-size-hack(2em);
   }
 
   .footer-bottom {
@@ -443,13 +454,13 @@
 }
 
 @media (min-width: 670px) {
-  @if $website-container-type == "fluid" {
+  @if settings.$website-container-type == "fluid" {
     @include website-container-type-breakpoint-670;
   }
 }
 
-@media (min-width: $breakpoint-md) {
-  @if $website-container-type == "fixed" {
+@media (min-width: variables_breakpoints.$breakpoint-md) {
+  @if settings.$website-container-type == "fixed" {
     @include website-container-type-breakpoint-670;
   }
 
@@ -460,7 +471,7 @@
   .footer-utils {
     display: flex;
     justify-content: space-between;
-    max-width: fix-font-size-hack(50em);
+    max-width: settings.fix-font-size-hack(50em);
     transition: max-width 0.125s ease;
   }
 
@@ -498,7 +509,7 @@
 
     &:before {
       content: "|";
-      padding: 0 fix-font-size-hack(0.5em);
+      padding: 0 settings.fix-font-size-hack(0.5em);
       position: relative;
       top: -1px;
     }
@@ -510,14 +521,14 @@
   }
 }
 
-@media (min-width: $breakpoint-lg) {
+@media (min-width: variables_breakpoints.$breakpoint-lg) {
   .footer-contact {
     display: flex;
     justify-content: space-between;
   }
 }
 
-@media (min-width: $breakpoint-xl) {
+@media (min-width: variables_breakpoints.$breakpoint-xl) {
   .footer-main {
     .tel {
       text-decoration: unset;

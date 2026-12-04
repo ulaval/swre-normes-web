@@ -2,5 +2,12 @@
  * Import default element reset and typography browser inconsistencies for default box-sizing, line-heights, margins for all elements.
  */
 
-@import "./_reset.scss";
-@import "./_typography.scss";
+@use "_reset.scss";
+@use "_typography.scss";
+
+@forward "../abstracts/settings";
+@forward "../abstracts/tools_functions";
+@forward "../abstracts/tools_mixins";
+@forward "../abstracts/variables_breakpoints";
+@forward "../abstracts/variables_colors";
+@forward "../abstracts/variables_container";

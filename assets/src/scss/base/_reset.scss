@@ -3,7 +3,14 @@
  */
 
 // Import all abstracts
-@import "../abstracts/_abstracts.scss";
+@use "../abstracts/_abstracts.scss";
+
+@forward "../abstracts/settings";
+@forward "../abstracts/tools_functions";
+@forward "../abstracts/tools_mixins";
+@forward "../abstracts/variables_breakpoints";
+@forward "../abstracts/variables_colors";
+@forward "../abstracts/variables_container";
 
 /**
  * Set the default box-sizing for all elements.

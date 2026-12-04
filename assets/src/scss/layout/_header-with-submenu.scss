@@ -1,5 +1,17 @@
 // Import abstracts
-@import "../abstracts/_abstracts.scss";
+@use "../abstracts/_abstracts.scss";
+@use "../abstracts/settings";
+@use "../abstracts/tools_mixins";
+@use "../abstracts/variables_breakpoints";
+@use "../abstracts/variables_colors";
+@use "../abstracts/variables_container";
+
+@forward "../abstracts/settings";
+@forward "../abstracts/tools_functions";
+@forward "../abstracts/tools_mixins";
+@forward "../abstracts/variables_breakpoints";
+@forward "../abstracts/variables_colors";
+@forward "../abstracts/variables_container";
 
 // Styles
 @mixin header-with-submenu {
@@ -11,12 +23,12 @@
 
   .header-sub-nav {
     align-items: center;
-    background-color: $color-black;
-    column-gap: fix-font-size-hack(2em);
+    background-color: variables_colors.$color-black;
+    column-gap: settings.fix-font-size-hack(2em);
     display: flex;
     min-height: 36px;
 
-    .#{$prefix}container {
+    .#{settings.$prefix}container {
       display: flex;
       padding-bottom: 0;
       padding-top: 0;
@@ -36,24 +48,24 @@
 
       & + .menu-item {
         a.menu-link {
-          border-top: 1px solid $color-white;
+          border-top: 1px solid variables_colors.$color-white;
         }
       }
     }
 
     a.menu-link {
       align-items: center;
-      color: $color-white;
+      color: variables_colors.$color-white;
       display: flex;
       flex-grow: 1;
-      font-size: fix-font-size-hack(0.875em);
+      font-size: settings.fix-font-size-hack(0.875em);
       min-height: 36px;
       position: relative;
       text-decoration: none;
 
       &:before,
       &:after {
-        background-color: $color-black;
+        background-color: variables_colors.$color-black;
         content: "";
         display: block;
         height: 100%;
@@ -72,23 +84,23 @@
 
       &:hover,
       &:focus {
-        background-color: $color-white;
-        color: $color-black;
-        outline-color: $color-black;
+        background-color: variables_colors.$color-white;
+        color: variables_colors.$color-black;
+        outline-color: variables_colors.$color-black;
         outline-offset: -3px;
         outline-style: solid;
         outline-width: 1px;
 
         &:before,
         &:after {
-          background-color: $color-white;
+          background-color: variables_colors.$color-white;
         }
       }
     }
   }
 
   .header-sub-nav-container {
-    @include property-with-fluid-value(
+    @include tools_mixins.property-with-fluid-value(
       "column-gap",
       32px,
       64px,
@@ -99,19 +111,19 @@
 
   .header-sub-nav-top {
     align-items: center;
-    column-gap: fix-font-size-hack(2em);
+    column-gap: settings.fix-font-size-hack(2em);
     display: flex;
     justify-content: space-between;
     width: 100%;
   }
 
   .header-sub-nav-top-wrapper {
-    column-gap: fix-font-size-hack(2em);
+    column-gap: settings.fix-font-size-hack(2em);
     justify-content: space-between;
   }
 
   .header-sub-nav-main {
-    background-color: $color-black;
+    background-color: variables_colors.$color-black;
     display: none;
     left: 0;
     overflow: hidden;
@@ -120,36 +132,36 @@
     top: 100%;
 
     &.open {
-      border-top: 1px solid $color-white;
+      border-top: 1px solid variables_colors.$color-white;
       display: flex;
     }
 
-    .#{$prefix}container {
-      padding-bottom: fix-font-size-hack(0.25em);
-      padding-top: fix-font-size-hack(0.25em);
+    .#{settings.$prefix}container {
+      padding-bottom: settings.fix-font-size-hack(0.25em);
+      padding-top: settings.fix-font-size-hack(0.25em);
     }
   }
 
   a.header-sub-nav-title {
-    @include property-with-fluid-value("font-size", 14px, 16px, 1280px, 1600px);
-    color: $color-white;
+    @include tools_mixins.property-with-fluid-value("font-size", 14px, 16px, 1280px, 1600px);
+    color: variables_colors.$color-white;
     font-weight: 700;
     margin: 0 -10px;
     padding: 0.438em 10px;
     text-decoration: none;
 
     &:visited {
-      color: $color-white;
+      color: variables_colors.$color-white;
     }
 
     &:hover,
     &:focus {
       text-decoration: underline;
-      color: $color-white;
+      color: variables_colors.$color-white;
     }
 
     &:focus {
-      outline-color: $color-white;
+      outline-color: variables_colors.$color-white;
       outline-offset: -6px;
       outline-style: solid;
       outline-width: 1px;
@@ -158,10 +170,10 @@
 
   .header-sub-nav-button {
     align-items: center;
-    background-color: $color-black;
+    background-color: variables_colors.$color-black;
     border-bottom: none;
-    border-left: 1px $color-white solid;
-    border-right: 1px $color-white solid;
+    border-left: 1px variables_colors.$color-white solid;
+    border-right: 1px variables_colors.$color-white solid;
     border-top: none;
     cursor: pointer;
     display: flex;
@@ -171,7 +183,7 @@
     transition: background-color 0.125s ease;
 
     svg {
-      fill: $color-white;
+      fill: variables_colors.$color-white;
       height: 1em;
       transform: rotate(0);
       transition: fill 0.125s ease, transform 0.125s ease;
@@ -180,10 +192,10 @@
 
     &:hover,
     &:focus {
-      background-color: $color-white;
+      background-color: variables_colors.$color-white;
 
       svg {
-        fill: $color-black;
+        fill: variables_colors.$color-black;
       }
     }
 
@@ -194,7 +206,7 @@
     }
   }
 
-  @if $website-container-type == "fluid" {
+  @if settings.$website-container-type == "fluid" {
     .header-sub-nav {
       a.menu-link {
         padding-left: 2px;
@@ -203,8 +215,8 @@
     }
   }
 
-  @media (min-width: $breakpoint-md) {
-    @if $website-container-type == "fluid" {
+  @media (min-width: variables_breakpoints.$breakpoint-md) {
+    @if settings.$website-container-type == "fluid" {
       .header-sub-nav {
         a.menu-link {
           padding-left: 3px;
@@ -214,8 +226,8 @@
     }
   }
 
-  @media (min-width: $breakpoint-lg) {
-    @if $website-container-type == "fluid" {
+  @media (min-width: variables_breakpoints.$breakpoint-lg) {
+    @if settings.$website-container-type == "fluid" {
       .header-sub-nav {
         a.menu-link {
           padding-left: 5px;
@@ -225,8 +237,8 @@
     }
   }
 
-  @media (min-width: $breakpoint-xl) {
-    @if $website-container-type == "fluid" {
+  @media (min-width: variables_breakpoints.$breakpoint-xl) {
+    @if settings.$website-container-type == "fluid" {
       .header-sub-nav {
         a.menu-link {
           padding-left: 6px;
@@ -235,15 +247,15 @@
       }
     }
 
-    @if $header-container-type == "stretch" {
-      @if $website-container-type == "fixed" {
+    @if settings.$header-container-type == "stretch" {
+      @if settings.$website-container-type == "fixed" {
         .header-sub-nav {
-          .#{$prefix}container {
-            padding-left: $website-container-base-padding +
-              $website-container-step-padding *
+          .#{settings.$prefix}container {
+            padding-left: variables_container.$website-container-base-padding +
+              variables_container.$website-container-step-padding *
               4;
-            padding-right: $website-container-base-padding +
-              $website-container-step-padding *
+            padding-right: variables_container.$website-container-base-padding +
+              variables_container.$website-container-step-padding *
               4;
           }
         }
@@ -252,8 +264,8 @@
   }
 
   .header-sub-nav-main {
-    .#{$prefix}container {
-      @include property-with-fluid-value(
+    .#{settings.$prefix}container {
+      @include tools_mixins.property-with-fluid-value(
         "padding-left",
         12px,
         16px,
@@ -261,7 +273,7 @@
         1600px,
         $default-breakpoint: 1280px
       );
-      @include property-with-fluid-value(
+      @include tools_mixins.property-with-fluid-value(
         "padding-right",
         12px,
         16px,
@@ -299,7 +311,7 @@
           display: none;
         }
 
-        .#{$prefix}container {
+        .#{settings.$prefix}container {
           transition: none;
         }
       }
@@ -326,7 +338,7 @@
       display: none;
     }
 
-    @if $website-container-type == "fluid" {
+    @if settings.$website-container-type == "fluid" {
       .header-sub-nav {
         a.menu-link {
           padding-left: 0;
@@ -335,9 +347,9 @@
       }
     }
 
-    @if $header-container-type == "stretched" {
+    @if settings.$header-container-type == "stretched" {
       .header-sub-nav {
-        & > .#{$prefix}container {
+        & > .#{settings.$prefix}container {
           max-width: none;
         }
       }
@@ -348,14 +360,14 @@
         }
       }
 
-      @if $website-container-type == "fixed" {
+      @if settings.$website-container-type == "fixed" {
         .header-sub-nav {
-          & > .#{$prefix}container {
-            padding-left: $website-container-base-padding +
-              $website-container-step-padding *
+          & > .#{settings.$prefix}container {
+            padding-left: variables_container.$website-container-base-padding +
+              variables_container.$website-container-step-padding *
               4;
-            padding-right: $website-container-base-padding +
-              $website-container-step-padding *
+            padding-right: variables_container.$website-container-base-padding +
+              variables_container.$website-container-step-padding *
               4;
           }
         }
@@ -363,16 +375,16 @@
     }
   }
 
-  @media (min-width: $breakpoint-xxl) {
-    @if $header-container-type == "stretch" {
-      @if $website-container-type == "fixed" {
+  @media (min-width: variables_breakpoints.$breakpoint-xxl) {
+    @if settings.$header-container-type == "stretch" {
+      @if settings.$website-container-type == "fixed" {
         .header-sub-nav {
-          & > .#{$prefix}container {
-            padding-left: $website-container-base-padding +
-              $website-container-step-padding *
+          & > .#{settings.$prefix}container {
+            padding-left: variables_container.$website-container-base-padding +
+              variables_container.$website-container-step-padding *
               5;
-            padding-right: $website-container-base-padding +
-              $website-container-step-padding *
+            padding-right: variables_container.$website-container-base-padding +
+              variables_container.$website-container-step-padding *
               5;
           }
         }
@@ -380,16 +392,16 @@
     }
   }
 
-  @media (min-width: $breakpoint-sl) {
-    @if $header-container-type == "stretch" {
-      @if $website-container-type == "fixed" {
+  @media (min-width: variables_breakpoints.$breakpoint-sl) {
+    @if settings.$header-container-type == "stretch" {
+      @if settings.$website-container-type == "fixed" {
         .header-sub-nav {
-          & > .#{$prefix}container {
-            padding-left: $website-container-base-padding +
-              $website-container-step-padding *
+          & > .#{settings.$prefix}container {
+            padding-left: variables_container.$website-container-base-padding +
+              variables_container.$website-container-step-padding *
               6;
-            padding-right: $website-container-base-padding +
-              $website-container-step-padding *
+            padding-right: variables_container.$website-container-base-padding +
+              variables_container.$website-container-step-padding *
               6;
           }
         }

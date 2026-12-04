@@ -2,9 +2,9 @@
  * Import settings, functions, mixins, variables.
  */
 
-@import "./_settings.scss";
-@import "./_tools_functions.scss";
-@import "./_tools_mixins.scss";
-@import "./_variables_breakpoints.scss";
-@import "./_variables_colors.scss";
-@import "./_variables_container.scss";
+@forward "_settings.scss";
+@forward "_tools_functions.scss";
+@forward "_tools_mixins.scss";
+@forward "_variables_breakpoints.scss";
+@forward "_variables_colors.scss";
+@forward "_variables_container.scss";

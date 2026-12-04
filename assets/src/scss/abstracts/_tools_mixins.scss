@@ -101,7 +101,10 @@ $bullet-gap: 0.25em;
 $bullet-base-width: 1.25em;
 
 @mixin ordered-list-style($level: 1, $extra-width: 0, $hierarchical: true) {
-  $counter-name: if($hierarchical, list-counter-#{$level}, independent-counter-#{$level});
+  $counter-name: independent-counter-#{$level};
+  @if $hierarchical {
+    $counter-name: list-counter-#{$level};
+  }
   $content: "";
 
   @if $hierarchical {

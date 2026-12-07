@@ -3,7 +3,8 @@
  */
 
 // Import abstracts
-@import "../abstracts/_abstracts.scss";
+@use "../abstracts" as *;
+@use "header-with-submenu" as *;
 
 .mobile-menu-open.university {
   padding-top: 5.625em;
@@ -1149,7 +1150,6 @@ body.university {
   }
 }
 
-@import "./_header-with-submenu.scss";
 @if $header-with-submenu {
   @include header-with-submenu();
 }

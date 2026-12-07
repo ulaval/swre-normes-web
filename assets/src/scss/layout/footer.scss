@@ -3,7 +3,7 @@
  */
 
 // Import abstracts
-@import "../abstracts/_abstracts.scss";
+@use "../abstracts" as *;
 
 .#{$prefix}footer {
   @include z-index("footer");

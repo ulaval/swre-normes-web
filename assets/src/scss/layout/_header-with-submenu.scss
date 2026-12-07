@@ -1,5 +1,5 @@
 // Import abstracts
-@import "../abstracts/_abstracts.scss";
+@use "../abstracts" as *;
 
 // Styles
 @mixin header-with-submenu {

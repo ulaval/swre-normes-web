@@ -89,7 +89,9 @@ const cssConfig = {
             loader: "sass-loader",
             options: {
               // Prefer `dart-sass`
-              implementation: require.resolve("sass"),
+              implementation: require("sass"),
+              // Use the modern Sass JS API (the legacy one is removed in Dart Sass 2.0)
+              api: "modern-compiler",
             },
           },
         ],

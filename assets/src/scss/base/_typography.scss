@@ -3,7 +3,7 @@
  */
 
 // Import all abstracts
-@import "../abstracts/_abstracts.scss";
+@use "../abstracts" as *;
 
 // Styles
 html {

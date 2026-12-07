@@ -3,7 +3,7 @@
  */
 
 // Import all abstracts
-@import "../abstracts/_abstracts.scss";
+@use "../abstracts" as *;
 
 /**
  * Set the default box-sizing for all elements.

@@ -2,5 +2,5 @@
  * Import default element reset and typography browser inconsistencies for default box-sizing, line-heights, margins for all elements.
  */
 
-@import "./_reset.scss";
-@import "./_typography.scss";
+@use "reset";
+@use "typography";

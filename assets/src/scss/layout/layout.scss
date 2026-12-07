@@ -5,7 +5,7 @@
  */
 
 // Import abstracts
-@import "../abstracts/_abstracts.scss";
+@use "../abstracts" as *;
 
 // Local variables
 /**
@@ -185,7 +185,7 @@ body {
       }
 
       @if $website-container-type == "fluid" {
-        background: $color-ul-blue;
+        background: $color-blue-600;
       }
     }
   }
